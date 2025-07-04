@@ -1,6 +1,6 @@
 import logging
 
-import db_helpers
+from . import db_helpers
 
 
 __author__ = 'Jesse'
@@ -22,17 +22,17 @@ def get_print_server_list():
     # TODO There's got to be a better way of doing this
     for i in x:
         if i[2] is None and i[4] is None:
-            print "{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str("").ljust(8),
-                                           i[3].ljust(10), str("").ljust(0))
+            print("{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str("").ljust(8),
+                                           i[3].ljust(10), str("").ljust(0)))
         if i[2] is not None and i[4] is None:
-            print "{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str(i[2]).ljust(8),
-                                           i[3].ljust(10), str("").ljust(0))
+            print("{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str(i[2]).ljust(8),
+                                           i[3].ljust(10), str("").ljust(0)))
         if i[2] is None and i[4] is not None:
-            print "{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str("").ljust(8),
-                                           i[3].ljust(10), str(i[4]).ljust(0))
+            print("{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str("").ljust(8),
+                                           i[3].ljust(10), str(i[4]).ljust(0)))
         if i[2] is not None and i[4] is not None:
-            print "{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str(i[2]).ljust(8),
-                                           i[3].ljust(10), str(i[4]).ljust(0))
+            print("{0}{1}{2}{3}{4}".format(str(i[0]).ljust(8), i[1].ljust(30), str(i[2]).ljust(8),
+                                           i[3].ljust(10), str(i[4]).ljust(0)))
 
     return x  # Return the list, should come in handy
 
@@ -47,7 +47,7 @@ def config_monitor_list():
         print("3\t Exit")
         print("")
 
-        menu_choice = raw_input('({0})>'.format('Menu Choice'))
+        menu_choice = input('({0})>'.format('Menu Choice'))
 
         if menu_choice == "1":
             print("Choose Service Type to Monitor:")
@@ -55,13 +55,13 @@ def config_monitor_list():
             print("2\t URL")
             print("3\t TCP")
 
-            type_choice = raw_input('({0})>'.format('Service Type'))
+            type_choice = input('({0})>'.format('Service Type'))
 
             if type_choice == '1':
                 print("Enter Hostname (ex 127.0.0.1):")
-                hostname = raw_input('({0})>'.format(''))
+                hostname = input('({0})>'.format(''))
                 print("Enter Note (ex Web Server):")
-                note = raw_input('({0})>'.format(''))
+                note = input('({0})>'.format(''))
                 if note.isspace() or note == "":
                     db_helpers.monitor_list.host.create_server(hostname)
                 else:
@@ -69,9 +69,9 @@ def config_monitor_list():
 
             if type_choice == '2':
                 print("Enter URL (ex http://www.google.com):")
-                url = raw_input('({0})>'.format(''))
+                url = input('({0})>'.format(''))
                 print("Enter Note (ex Web Server):")
-                note = raw_input('({0})>'.format(''))
+                note = input('({0})>'.format(''))
 
                 if note.isspace() or note == "":
                     db_helpers.monitor_list.url.create_server(url)
@@ -80,11 +80,11 @@ def config_monitor_list():
 
             if type_choice == '3':
                 print("Enter Hostname (ex 127.0.0.1):")
-                hostname = raw_input('({0})>'.format(''))
+                hostname = input('({0})>'.format(''))
                 print("Enter Port (ex 22):")
-                port = raw_input('({0})>'.format(''))
+                port = input('({0})>'.format(''))
                 print("Enter Note (ex Web Server):")
-                note = raw_input('({0})>'.format(''))
+                note = input('({0})>'.format(''))
 
                 logging.debug(note.isspace())
                 if note.isspace() or note == "":
@@ -93,7 +93,7 @@ def config_monitor_list():
                     db_helpers.monitor_list.tcp.create_server(hostname, port, note)
 
         if menu_choice == "2":
-            menu_choice = raw_input('({0})>'.format('Remove: '))
+            menu_choice = input('({0})>'.format('Remove: '))
             db_helpers.monitor_list.remove_server_from_monitor_list(menu_choice)
 
         if menu_choice == "3":

@@ -1,6 +1,7 @@
 """Network-related monitors for SimpleMonitor."""
 import logging
-import urllib2
+import urllib.request
+import urllib.error
 
 from nmap import PortScanner
 
@@ -16,10 +17,10 @@ class MonitorHTTP():
         # store the current default timeout (since it's global)
         http_response_code = 404
         try:
-            http_response_code = urllib2.urlopen(self.url, timeout=self.timeout).code
+            http_response_code = urllib.request.urlopen(self.url, timeout=self.timeout).code
         except ValueError:
             logging.warning('Invalid URL')
-        except urllib2.URLError:
+        except urllib.error.URLError:
             logging.info(self.url + ' is down')
             return False
 

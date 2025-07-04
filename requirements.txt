@@ -1,0 +1,22 @@
+# Core dependencies for NetworkMonitor
+# Database connectivity
+pg8000>=1.16.0
+
+# Network scanning
+python-nmap>=0.6.1
+
+# Email functionality  
+gmail>=0.5
+
+# Secure password storage
+keyring>=23.0.0
+
+# Note: The following packages are bundled with this project:
+# - keyring/ (custom bundled version)
+# - pg8000-master/ (custom bundled version) 
+# - python-nmap-0.1.4/ (custom bundled version)
+# - gmail-0.5/ (custom bundled version)
+#
+# If you prefer to use system-installed packages instead of bundled ones,
+# you can install the above packages and remove the sys.path.append lines
+# from Network_Monitor.py

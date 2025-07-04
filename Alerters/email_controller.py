@@ -4,7 +4,8 @@ import logging
 import os
 import smtplib  # For Authentication Error
 import sys
-import urllib2
+import urllib.request
+import urllib.error
 
 from Database import db_helpers
 import gmail
@@ -44,7 +45,7 @@ class SettingsHelper(gmailSettings):
         logging.debug("Settings Saved")
 
 
-class send_gmail(object, SettingsHelper):
+class send_gmail(SettingsHelper):
     """ Lets users send email messages """
     # TODO Maybe implement other mail providers
     def __init__(self):
@@ -56,8 +57,8 @@ class send_gmail(object, SettingsHelper):
         logging.debug('Testing site access')
         http_response_code = 404
         try:
-            http_response_code = urllib2.urlopen('http://www.gmail.com').code
-        except urllib2.URLError:
+            http_response_code = urllib.request.urlopen('http://www.gmail.com').code
+        except urllib.error.URLError:
             pass
 
         if http_response_code == 200:
@@ -96,7 +97,7 @@ class send_gmail(object, SettingsHelper):
     def configure(self):
         print("Enter user email (user@domain.com) or press enter to skip")
 
-        username = raw_input('({0})>'.format(self.USERNAME))
+        username = input('({0})>'.format(self.USERNAME))
 
         print("Enter email password or press enter to skip")
         password = getpass.getpass(
@@ -107,10 +108,19 @@ class send_gmail(object, SettingsHelper):
             keyring.set_password(self.KEYRING_APP_ID, self.USERNAME, password)
 
         print("Clear alerts list? (yes/no)?")
-        import distutils.util
+        
+        def strtobool(val):
+            """Convert a string representation of truth to true (1) or false (0)."""
+            val = val.lower()
+            if val in ('y', 'yes', 't', 'true', 'on', '1'):
+                return 1
+            elif val in ('n', 'no', 'f', 'false', 'off', '0'):
+                return 0
+            else:
+                raise ValueError("invalid truth value %r" % (val,))
 
         try:
-            if distutils.util.strtobool(raw_input(">")):
+            if strtobool(input(">")):
                 gmailSettings.SEND_ALERT_TO = []  # Clear the list
                 print("Alerts list cleared")
         except ValueError:
@@ -118,7 +128,7 @@ class send_gmail(object, SettingsHelper):
 
         print("Send alerts to (press enter when done):")
         while True:
-            user_input = raw_input('({0})>'.format(','.join(self.SEND_ALERT_TO)))
+            user_input = input('({0})>'.format(','.join(self.SEND_ALERT_TO)))
             if not user_input:
                 break
             else:

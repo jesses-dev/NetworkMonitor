@@ -5,7 +5,6 @@ import json
 import getpass
 
 import pg8000
-from pg8000 import errors
 import keyring
 from keyring.errors import PasswordDeleteError
 
@@ -66,7 +65,7 @@ class db_access(SettingsHelper, object):
         """ Takes connection, cursor """
         try:
             cursor.close()
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             connection.rollback()
             logging.warning('Rollback')
         else:
@@ -94,9 +93,9 @@ class db_helper(db_access):
                 cursor.execute('''CREATE DATABASE network_monitor''')
                 connection.close()
                 logging.info('Created Database: ' + self.DATABASE)
-            except errors.ProgrammingError:
+            except pg8000.ProgrammingError:
                 logging.warn('Database (' + self.DATABASE + ') Already Exists')
-        except pg8000.errors.InterfaceError:
+        except pg8000.InterfaceError:
             logging.error("DB Connection Interface Error")
             print('Please check the user settings')
 
@@ -116,7 +115,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('server_stats already exists')
         db_access.close_connection(conn, cur)
 
@@ -132,7 +131,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('email_log already exists')
         db_access.close_connection(conn, cur)
 
@@ -148,7 +147,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('monitor_list already exists')
         db_access.close_connection(conn, cur)
 
@@ -158,7 +157,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('types already inserted')
         db_access.close_connection(conn, cur)
 
@@ -177,7 +176,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('monitor_list already exists')
         db_access.close_connection(conn, cur)
 
@@ -188,7 +187,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('server_stats already has foreign key')
         db_access.close_connection(conn, cur)
 
@@ -199,7 +198,7 @@ class db_helper(db_access):
         conn, cur = self.open_connection()
         try:
             cur.execute(DDL_Query)
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.warn('monitor_list already has foreign key')
         db_access.close_connection(conn, cur)
 
@@ -218,16 +217,16 @@ class db_helper(db_access):
                 cur.execute('SELECT * FROM server_stats')
                 db_access.close_connection(conn, cur)
                 logging.info('Connection Successful')
-            except pg8000.errors.ProgrammingError:
+            except pg8000.ProgrammingError:
                 logging.error('Cannot find player_activity table')
                 self.__create_tables()
-        except pg8000.errors.ProgrammingError:
+        except pg8000.ProgrammingError:
             logging.error('Cannot find '+self.DATABASE+' database')
             self.__create_database()
             self.__create_tables()
             try:
                 self.test_db_setup()  # Retry test_db_setup
-            except pg8000.errors.ProgrammingError:
+            except pg8000.ProgrammingError:
                 logging.critical('Cannot recover from missing table & database')
                 logging.critical('Maybe try creating the database and table in Webmin, and running again?')
                 logging.critical('Sorry :( "I wasnt even supposed to be here today" -Dante')
@@ -236,7 +235,7 @@ class db_helper(db_access):
 
     def configure(self):
         print("Enter database username (postgres) or press enter to skip")
-        username = raw_input('({0})>'.format(self.USERNAME))
+        username = input('({0})>'.format(self.USERNAME))
         if username:
             db_settings.USERNAME = username
 
@@ -247,12 +246,12 @@ class db_helper(db_access):
             keyring.set_password(self.KEYRING_APP_ID, self.USERNAME, password)
 
         print("Enter database server HOST Address to edit (127.0.0.1) or press enter to skip")
-        DB_HOST = raw_input('({0})>'.format(self.DB_HOST))
+        DB_HOST = input('({0})>'.format(self.DB_HOST))
         if DB_HOST:
             db_settings.DB_HOST = DB_HOST
 
         print("Enter database server port to edit (playerStats) or press enter to skip")
-        port = raw_input('({0})>'.format(str(self.PORT)))
+        port = input('({0})>'.format(str(self.PORT)))
         if port:
             db_settings.PORT = int(port)
         self.saveSettings()

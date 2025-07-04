@@ -1,4 +1,4 @@
-#!/usr/bin/env python2.7
+#!/usr/bin/env python3
 """A python project for monitoring network resources
 """
 import sys
@@ -33,8 +33,9 @@ def main():
     """ Take arguments and direct program """
     parser = argparse.ArgumentParser(description="A Network Stats Database Report Generator"
                                                  " (http://github.com/Jelloeater/NetworkMonitor)",
-                                     version=__version__,
                                      epilog="Please specify action")
+    
+    parser.add_argument('--version', action='version', version=__version__)
 
     multi_server_group = parser.add_argument_group('Multi Server Mode')
     multi_server_group.add_argument("-m",
@@ -139,7 +140,7 @@ def main():
     if args.generate_report_flag:
         db_controller.db_helper().test_db_setup()
         email_controller.send_gmail().test_login()
-        generate_report()
+        email_alerts.email_actions.generate_report()
         print('*NOTE: If report is empty, that just means nothing has failed since we sent an email, '
               'run -m to "fix" it*')
 
